@@ -24,6 +24,30 @@
           "value": "这个猜想问的是，最大度的限制能否保证两种终止构型抽样方式所得占据数的整体分布满足随机序。若结论成立，它将给出所有有限梯形图上的随机占优，并推出相应的期望占据数不等式。"
         }
       },
+      "review": {
+        "boundary_cases": "A nonempty state at cutoff zero has sequential probability zero. An empty state has probability one for all natural cutoffs. The empty graph has exactly one maximal independent set of size zero, so both CDFs are one there. Equation (4) sums positive terminal sizes, and the empty case follows from the stopping rule. Both CDFs are one when k reaches the vertex count.",
+        "correspondence": {
+          "conclusion": "The target requires the sequential size CDF to be at most the static size CDF for every natural cutoff. At equality the weak stochastic comparison still holds.",
+          "correspondence": "The sequential average is the law of total probability for the first move, with the remaining cutoff decreased by one. The static quotient counts the qualifying equiprobable configurations. These give exactly the two probabilities in Definition 2.1.",
+          "definitions": "Equations (1) and (3) use the uniform law on maximal independent sets. Equations (2) and (4) describe the sequential process by the products of conditional uniform choices. Lean counts those events using the powerset and the closed-neighborhood recursion.",
+          "hypotheses": "Fintype represents finiteness and SimpleGraph represents simple undirected graphs. The decision instances permit finite tests, and the sole graph restriction is G.maxDegree ≤ 3.",
+          "reviewer": "site-review-K7Ns-k_RgAsXs2M5uODm78Hh8B_3PwsUG368T6bju8g",
+          "scope": "Section 5.4 explicitly allows disconnected graphs and derives the equivalent connected restriction via Corollary 6.3. The frozen proposition keeps the full graph domain and the positive conjecture. Its subsequently formalized negation belongs to the TrureTuring contributors.",
+          "source_statement": "Conjecture 5.2 in §5.4 of arXiv:2611.14718v2 on printed page 18 quantifies over every finite simple graph with maximum degree at most three. Definition 2.1 on page 4 fixes the stochastic order."
+        },
+        "dependencies": "The frozen target imports Mathlib graph clique and independence theory, rational arithmetic and finite sums. Its local maximality characterization supplies decidability. The paper defines the two laws in §2.1 and the stochastic order in §2.2.",
+        "domains": "Any finite simple graph can be relabeled by Fin n, with decidable equality and adjacency. Isomorphism preserves the degree bound and both laws. Occupancy counts and cutoffs are natural numbers, and the finite uniform computations are exact rational numbers.",
+        "evidence": {
+          "audit_sha256": "ac8d663d4a8ebf317051e2e35ef8e04ed69eb618acc802573629ea48b114d149",
+          "owner_pull_request": 1,
+          "proposal_sha256": "64e555c9bbec0d98352344896f7b04e84312d09599656eeb1caf2b313baa5ddf"
+        },
+        "nonvacuity": "The degree bound is met by finite paths and by degree-three stars. Every finite graph has a maximal independent set by greedy extension, and the sequential recursion divides only for nonempty available sets, so both laws are defined throughout the stated domain.",
+        "preparer": "site-publication-e8a0cfef1ab64ab2b3171a8d5a7ae3b22f09cefe",
+        "reviewer": "site-review-K7Ns-k_RgAsXs2M5uODm78Hh8B_3PwsUG368T6bju8g",
+        "source_sha256": "f8555439775654d2ac20f988dc8624a77152f4d4e31a07c9bac9e057b90d3ad2",
+        "target_digest": "b4e8df7ac89e6efdafa95a3088e7d9180a678ccadf95df70db953de89ec1561b"
+      },
       "source": {
         "authors": [
           "Robinson Higuita-Diaz",
@@ -36,7 +60,7 @@
         "revision": "e8a0cfef1ab64ab2b3171a8d5a7ae3b22f09cefe",
         "sha256": "f8555439775654d2ac20f988dc8624a77152f4d4e31a07c9bac9e057b90d3ad2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b4e8df7ac89e6efdafa95a3088e7d9180a678ccadf95df70db953de89ec1561b"
     }
   }
