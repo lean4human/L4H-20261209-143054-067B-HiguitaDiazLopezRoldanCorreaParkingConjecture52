@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The bound admits isolated vertices, disjoint unions of subcubic components, and the empty graph. Finite carriers of every cardinality have representatives in Type.",
+      "clause": "graph-domain-and-degree",
+      "conclusion": "The body requires the full occupancy comparison for every graph in the stated domain. The comparison is invariant under relabeling, which preserves sizes, degrees and both uniform selections.",
+      "definitions": "Fintype enumerates the vertices, SimpleGraph supplies an undirected loopless adjacency relation, and G.maxDegree is the largest vertex degree with zero on the empty graph.",
+      "dependencies": "The Mathlib SimpleGraph degree and adjacency definitions supply the graph premises. Corollary 6.3 gives a reduction to components in the paper, and the Lean target quantifies directly over all graphs.",
+      "hypotheses": "The bound is weak and includes graphs of maximum degree exactly three. Finite graphs admit decidable equality and adjacency, so both decision interfaces can be supplied after relabeling by Fin n.",
+      "nonvacuity": "For example, the edgeless graph on one vertex and the four-vertex star meet the degree bound, and the star attains the degree-three boundary.",
+      "quantifiers": "The target ranges over every finite carrier V and every simple graph G on V, with an implication for every graph meeting the degree bound.",
+      "scope_and_credit": "Conjecture 5.2 in §5.4 on printed page 18 belongs to Higuita-Diaz, López and Roldán-Correa. Their connected formulation is equivalent by Corollary 6.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton available state becomes empty in one step. Choosing an isolated available vertex removes only that vertex from the current state.",
+      "clause": "available-state",
+      "conclusion": "After selecting v the remaining state is s minus the closed neighborhood of v. Repeating the update deletes exactly the union of the closed neighborhoods of the occupied vertices from the initial state.",
+      "definitions": "parking52Closed tests v = w or adjacency from v to w. parking52After retains exactly the available vertices where this test is false.",
+      "dependencies": "Finset.filter and the Boolean decisions implement the closed-neighborhood update. Section 2.1, equation (2), uses its iterates to express the number of available vertices.",
+      "hypotheses": "The input graph has symmetric irreflexive adjacency, and the decision procedures compute the equality and adjacency tests on its vertices.",
+      "nonvacuity": "Every move removes its chosen vertex from s, which makes the available sets strictly smaller on actual moves and ensures termination on a finite graph.",
+      "quantifiers": "The transition is defined for any available finset s and vertex v. The probability recursion invokes it for each v in s.",
+      "scope_and_credit": "This matches the nearest-neighbor exclusion rule described by the three paper authors in §2.1 on printed page 3, within the discrete sequential model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At cutoff zero a nonempty state necessarily makes another selection and yields zero. An empty state stops with zero further selections and yields one for every natural cutoff.",
+      "clause": "sequential-lower-tail",
+      "conclusion": "Conditioning on the first selection gives the average in the recursive equation. Expanding this conditioning yields the ordered-selection products in equation (2) and the cumulative law in equation (4) for nonempty graphs.",
+      "definitions": "parking52Seq computes the probability of at most k further selections. One selection uses one unit of a positive cutoff and contributes the conditional probability from the smaller state.",
+      "dependencies": "The calculation depends on parking52After, finite sums and exact rational division. Rational comparisons agree with the corresponding real probability comparisons.",
+      "hypotheses": "When s is nonempty, the first vertex has conditional probability 1 divided by s.card for each v in s. Its next available state is the graph update parking52After.",
+      "nonvacuity": "The guard s = ∅ makes every division occur with positive s.card. Starting from a graph on one vertex yields probability zero at cutoff zero and one at cutoff one.",
+      "quantifiers": "The recursive equations cover every natural cutoff and finite available state. The target evaluates the initial state Finset.univ for each graph.",
+      "scope_and_credit": "The sequential law belongs to the model in §2.1 on printed pages 3–4. Equations (2) and (4) describe the same event by summing the order probabilities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set is maximal in the empty graph. On an edgeless nonempty graph the full vertex set is the unique maximal independent set.",
+      "clause": "jammed-configurations",
+      "conclusion": "The target identifies terminal configurations with these maximal independent sets. Selection preserves independence, and an exhausted available set gives coverage. Each maximal set can be reached by choosing its members successively.",
+      "definitions": "Maximal G.IsIndepSet is inclusion maximality of an independent vertex set. An independent set is maximal exactly when every outside vertex has a neighbor inside it.",
+      "dependencies": "The private characterization uses hereditary independence and the single-vertex insertion criterion. The decidability helper transfers the finite independence and coverage tests to the maximality predicate.",
+      "hypotheses": "The chosen set is taken from the graph carrier, and adjacency is symmetric and loopless. Each selected vertex covers itself in the closed-neighborhood test.",
+      "nonvacuity": "Extending the empty independent set by allowed single-vertex additions eventually yields a maximal independent set on every finite graph.",
+      "quantifiers": "The predicate ranges over every vertex finset, and the characterization tests every selected pair for independence and every graph vertex for closed-neighborhood coverage.",
+      "scope_and_credit": "Section 2.1 on printed page 3 identifies jamming limits with maximal independent sets and uses this family for both laws.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty graph has one jammed set, of size zero, so both the numerator and the denominator are one for every natural cutoff. For k at least the vertex count the ratio is one on every graph.",
+      "clause": "static-lower-tail",
+      "conclusion": "The ratio is the static occupancy CDF because each configuration carries equal probability and the numerator counts precisely the event in equation (3).",
+      "definitions": "The first filter keeps exactly the maximal independent sets. The second retains those with cardinality at most k, and rational division weights each jammed set by the reciprocal of their total number.",
+      "dependencies": "Finset.univ.powerset and Finset.filter supply the two finite families. parking52JammedDecidable makes the maximality filter available without any additional graph hypothesis.",
+      "hypotheses": "Finiteness gives the enumeration, and the jammed decision predicate implements the inclusion-maximal independence test on each subset.",
+      "nonvacuity": "A greedy extension always produces a maximal independent set on a finite graph, so the denominator is positive even if there are zero vertices.",
+      "quantifiers": "For each finite graph and each natural cutoff the powerset enumeration contains every vertex subset once and tests every jammed set for the size condition.",
+      "scope_and_credit": "This is the equiprobable static law in §2.1, with configuration weights in equation (1) on page 3 and the lower-tail count in equation (3) on page 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Negative cutoffs give zero for both nonnegative counts and k at least the vertex count gives one for both. At k = 0 the two CDFs agree and the relation permits equality.",
+      "clause": "universal-weak-dominance",
+      "conclusion": "Sequential occupancy is first-order stochastically larger exactly when its lower-tail CDF is weakly smaller at every cutoff. Thus the Lean inequality has the direction and weak sense of Definition 2.1.",
+      "definitions": "Both terms are lower-tail CDFs of the same terminal size statistic under different laws. Finset.univ starts the sequential process with every vertex available.",
+      "dependencies": "The comparison uses the two exact CDF definitions. The equivalence with the upper-tail comparison follows by complementing the lower-tail probabilities, as in Definition 2.1.",
+      "hypotheses": "The maximum-degree premise applies to G itself. The finite graph and adjacency decisions give the domains of both probability calculations, including disconnected graphs.",
+      "nonvacuity": "For a three-vertex path the terminal size can be one or two, so cutoffs within the support genuinely test the occupancy laws.",
+      "quantifiers": "Every graph satisfying the finite simple subcubic premises is followed by every natural cutoff k, which represents all nonnegative integer cutoffs in Definition 2.1.",
+      "scope_and_credit": "The universal positive claim is the authors’ Conjecture 5.2. The TrureTuring team’s pinned Parking.not_conjecture52 supplies its negation in a separate contribution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "64e555c9bbec0d98352344896f7b04e84312d09599656eeb1caf2b313baa5ddf",
+  "repository": "lean4human/L4H-20261209-143054-067B-HiguitaDiazLopezRoldanCorreaParkingConjecture52",
+  "reviewer_operation": "site-review-K7Ns-k_RgAsXs2M5uODm78Hh8B_3PwsUG368T6bju8g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete statement in §5.4 consists of the universal finite simple graph domain, the weak degree bound of three and sequential first-order dominance. The frozen README expands both sampling laws and spells out the lower-tail inequality. The six anchored clauses account for the graph domain, availability update, sequential recursion, inclusion-maximal terminal configurations, the uniform static CDF and every nonnegative cutoff. They cover disconnected and empty graphs through the domain and stopping conventions. The paper’s ladder and mean implications are recorded separately from the proof obligation.",
+  "source_digest": "f8555439775654d2ac20f988dc8624a77152f4d4e31a07c9bac9e057b90d3ad2",
+  "target_id": "proposition"
+}
