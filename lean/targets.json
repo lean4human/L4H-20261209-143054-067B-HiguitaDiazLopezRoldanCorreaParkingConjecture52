@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-143054-067B-HiguitaDiazLopezRoldanCorreaParkingConjecture52",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(G=(V,E)\\) be a finite simple graph of maximum degree \\(\\Delta(G)\\le 3\\). In the sequential model, start with all vertices available. At each step choose an available vertex uniformly at random, occupy it, and remove it and its neighbors from the available set. Stop when no vertex is available. In the static model, choose a maximal independent set of \\(G\\) uniformly at random.\n\nWrite \\(N_G^{\\mathrm{seq}}\\) and \\(N_G^{\\mathrm{stat}}\\) for the numbers of occupied vertices in the respective terminal configurations. Does \\(N_G^{\\mathrm{seq}}\\) first-order stochastically dominate \\(N_G^{\\mathrm{stat}}\\) for every such graph? Equivalently, does\n\\[\n\\Pr\\bigl(N_G^{\\mathrm{seq}}\\le k\\bigr)\\le \\Pr\\bigl(N_G^{\\mathrm{stat}}\\le k\\bigr)\n\\]\nhold for every such graph and every integer \\(k\\ge 0\\)?",
+          "title": "Discrete parking on subcubic graphs (Higuita-Diaz–López–Roldán-Correa, Conjecture 5.2)",
+          "value": "The conjecture asks whether a degree bound can guarantee a comparison of the entire occupancy distributions for two ways to sample terminal configurations. A positive answer would give finite-size stochastic dominance for all ladder graphs and hence compare their mean occupancies."
+        },
+        "zh": {
+          "statement": "设 \\(G=(V,E)\\) 为最大度 \\(\\Delta(G)\\le 3\\) 的有限简单图。在顺序模型中，起初所有顶点均可用。每一步从可用顶点中等概率选取一个顶点，将其占据，并从可用集合中移除该顶点及其所有邻点。没有可用顶点时停止。在静态模型中，从 \\(G\\) 的所有极大独立集中等概率选取一个。\n\n记两种模型终止时的占据顶点数分别为 \\(N_G^{\\mathrm{seq}}\\) 和 \\(N_G^{\\mathrm{stat}}\\)。对每个这样的图，\\(N_G^{\\mathrm{seq}}\\) 是否一阶随机占优于 \\(N_G^{\\mathrm{stat}}\\)？等价地，对每个这样的图和每个整数 \\(k\\ge 0\\)，是否有\n\\[\n\\Pr\\bigl(N_G^{\\mathrm{seq}}\\le k\\bigr)\\le \\Pr\\bigl(N_G^{\\mathrm{stat}}\\le k\\bigr)？\n\\]",
+          "title": "最大度至多 3 的图上的离散停车（Higuita-Diaz、López 与 Roldán-Correa 猜想 5.2）",
+          "value": "这个猜想问的是，最大度的限制能否保证两种终止构型抽样方式所得占据数的整体分布满足随机序。若结论成立，它将给出所有有限梯形图上的随机占优，并推出相应的期望占据数不等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Robinson Higuita-Diaz",
+          "Lykos López",
+          "Alejandro Roldán-Correa"
+        ],
+        "locator": "arXiv:2611.14718v2, §5.4, Conjecture 5.2 (printed p. 18), using equations (1)–(4) and Definition 2.1 (printed pp. 3–4).",
+        "path": "README.md",
+        "prior_credit": "Higuita-Diaz, López, and Roldán-Correa prove the dominance for paths and cycles and establish inheritance under disjoint unions when the direction agrees across components. TrureTuring contributors refute the conjecture in Parking.not_conjecture52. On their 15-vertex graph the sequential and static lower-tail probabilities at cutoff six are 64/3375 and 1/55, respectively.",
+        "revision": "e8a0cfef1ab64ab2b3171a8d5a7ae3b22f09cefe",
+        "sha256": "f8555439775654d2ac20f988dc8624a77152f4d4e31a07c9bac9e057b90d3ad2"
+      },
+      "state": "preparing",
+      "target_digest": "b4e8df7ac89e6efdafa95a3088e7d9180a678ccadf95df70db953de89ec1561b"
+    }
+  }
 }
